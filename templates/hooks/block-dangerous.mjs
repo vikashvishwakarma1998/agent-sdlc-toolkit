@@ -4,7 +4,7 @@
 
 const BLOCKED = [
   { pattern: /\brm\s+-[a-z]*r[a-z]*\s+(\/|~\/?|\.\.\/?)(\s|$)/i, reason: 'deleting /, ~ or .. is not allowed' },
-  { pattern: /\bgit\s+push\b.*(--force|\s-f\b)/, reason: 'force push is not allowed' },
+  { pattern: /\bgit\s+push\s+(--force|-f)\b/, reason: 'force push is not allowed' },
   { pattern: /\bgit\s+reset\s+--hard\b/, reason: 'git reset --hard is not allowed' },
   { pattern: /\b(cat|less|more|head|tail)\s+\S*\.env\b(?!\.example)/, reason: 'reading .env files is not allowed' },
   // Follow the pattern of the above rules to block other dangerous commands or if you want to support your own commands, add them here.
